@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Onke Njisane — Webmaster | Digital Communications & IT Specialist portfolio" />
+  <title>Onke Njisane | Portfolio</title>
+
+  <style>
+    :root{
+      --bg: #0b1220;
+      --surface: rgba(255,255,255,0.06);
+      --text: #e9eefc;
+      --muted: rgba(233,238,252,0.72);
+      --line: rgba(233,238,252,0.14);
+      --accent: #3aa0ff;
+      --accent-2: #7c4dff;
+      --shadow: 0 16px 40px rgba(0,0,0,0.35);
+      --radius: 18px;
+      --max: 1080px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Liberation Sans", sans-serif;
+    }
+
+    *{ box-sizing: border-box; }
+    html, body{ height: 100%; }
+    body{
+      margin: 0;
+      font-family: var(--sans);
+      color: var(--text);
+      background:
+        radial-gradient(1200px 600px at 12% 10%, rgba(58,160,255,0.22), transparent 60%),
+        radial-gradient(900px 500px at 90% 20%, rgba(124,77,255,0.18), transparent 55%),
+        radial-gradient(800px 600px at 40% 110%, rgba(0,225,255,0.10), transparent 60%),
+        var(--bg);
+      line-height: 1.55;
+    }
+    a{ color: inherit; text-decoration: none; }
+    a:hover{ text-decoration: underline; }
+    .wrap{ max-width: var(--max); margin: 0 auto; padding: 24px; }
+
+    header{
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(10px);
+      background: linear-gradient(to bottom, rgba(11,18,32,0.85), rgba(11,18,32,0.55));
+      border-bottom: 1px solid var(--line);
+    }
+    .nav{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 24px;
+      max-width: var(--max);
+      margin: 0 auto;
+    }
+    .brand{
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 220px;
+    }
+    .logo{
+      width: 40px; height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: var(--shadow);
+    }
+    .brand h1{ font-size: 14px; margin: 0; letter-spacing: 0.2px; font-weight: 700; }
+    .brand p{ margin: 0; font-size: 12px; color: var(--muted); }
+    nav ul{
+      list-style: none;
+      display: flex;
+      gap: 10px;
+      padding: 0; margin: 0;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    nav a{
+      display: inline-block;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      color: var(--muted);
+      font-size: 13px;
+      transition: 180ms ease;
+    }
+    nav a:hover{
+      color: var(--text);
+      border-color: var(--line);
+      background: rgba(255,255,255,0.05);
+      text-decoration: none;
+    }
+
+    main{ padding: 26px 0 60px; }
+    section{ margin: 22px 0; }
+    .card{
+      background: linear-gradient(180deg, var(--surface), rgba(255,255,255,0.04));
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px;
+    }
+    .grid{
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 16px;
+    }
+    @media (max-width: 920px){
+      .grid{ grid-template-columns: 1fr; }
+      .brand{ min-width: auto; }
+    }
+
+    .hero h2{ margin: 0 0 6px; font-size: 34px; letter-spacing: -0.6px; line-height: 1.15; }
+    .hero .title{ margin: 0 0 12px; color: var(--muted); font-weight: 600; }
+    .pill-row{ display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    .pill{
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.04);
+      color: var(--muted);
+      font-size: 13px;
+      white-space: nowrap;
+    }
+    .pill strong{ color: var(--text); font-weight: 650; }
+    .mono{ font-family: var(--mono); font-size: 12px; color: var(--muted); }
+
+    .section-title{
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .section-title h3{ margin: 0; font-size: 18px; letter-spacing: -0.2px; }
+    .section-title .hint{ font-size: 12px; color: var(--muted); }
+
+    ul.clean{ margin: 10px 0 0; padding-left: 18px; color: var(--muted); }
+    ul.clean li{ margin: 8px 0; }
+
+    .projects{
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 14px;
+    }
+    .project{
+      grid-column: span 6;
+      padding: 18px;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.05);
+    }
+    .project h4{ margin: 0 0 8px; font-size: 16px; }
+    .project p{ margin: 0 0 10px; color: var(--muted); }
+    .project ul{ margin: 0; padding-left: 18px; color: var(--muted); }
+    .project li{ margin: 7px 0; }
+    @media (max-width: 860px){ .project{ grid-column: span 12; } }
+
+    .tags{ display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+    .tag{
+      padding: 9px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.04);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    footer{
+      border-top: 1px solid var(--line);
+      padding: 22px 0 38px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .footer-grid{
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      align-items: center;
+    }
+    @media (max-width: 720px){ .footer-grid{ grid-template-columns: 1fr; } }
+
+    .muted{ color: var(--muted); }
+    .btn{
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.04);
+      color: var(--text);
+      font-size: 13px;
+      text-decoration: none;
+      transition: 180ms ease;
+    }
+    .btn:hover{
+      transform: translateY(-1px);
+      background: rgba(255,255,255,0.07);
+      text-decoration: none;
+    }
+
+    /* Primary button for Download CV */
+    .btn-primary{
+      border-color: transparent;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 10px 26px rgba(58,160,255,0.20);
+    }
+    .btn-primary:hover{
+      background: linear-gradient(135deg, rgba(58,160,255,0.95), rgba(124,77,255,0.95));
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="nav">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <h1>Onke Njisane</h1>
+          <p>Webmaster | Digital Communications & IT Specialist</p>
+        </div>
+      </div>
+
+      <nav aria-label="Primary">
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#education">Education</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- HOME (HERO) -->
+    <section id="home" class="grid">
+      <div class="card hero">
+        <h2>Hi, I’m Onke.</h2>
+        <p class="title">Webmaster | Digital Communications & IT Specialist — Nelson Mandela Bay Metropolitan Municipality</p>
+
+        <p class="muted">
+          Welcome to my professional portfolio. I am an IT and Digital Communications professional working within local
+          government, with hands-on experience in website administration, system migrations, digital governance, and
+          public-sector technology projects. My work focuses on ensuring reliable, secure, and user-centred digital services
+          that support service delivery and transparent communication.
+        </p>
+
+        <div class="pill-row">
+          <span class="pill"><strong>Email:</strong> <a href="mailto:onjisane@mandelametro.gov.za">onjisane@mandelametro.gov.za</a></span>
+          <span class="pill"><strong>Phone:</strong> <a href="tel:+27415061479">041 506 1479</a></span>
+          <span class="pill"><strong>Focus:</strong> Web Platforms • Governance • Migrations</span>
+        </div>
+
+        <!-- Download CV button added in the Hero section -->
+        <div style="margin-top:16px; display:flex; gap:10px; flex-wrap:wrap;">
+          <a class="btn btn-primary" href="Onke_Njisane_CV.pdf" download>⬇️ Download CV</a>
+          <a class="btn" href="#projects">View Projects →</a>
+        </div>
+      </div>
+
+      <aside class="card">
+        <div class="section-title">
+          <h3>Quick Snapshot</h3>
+          <span class="hint">What I bring</span>
+        </div>
+        <ul class="clean">
+          <li>Website & CMS administration (IIS / .NET environments)</li>
+          <li>Migration planning, cutover management, and handover support</li>
+          <li>Digital governance and ISOP development</li>
+          <li>Social media governance, automation, and risk awareness</li>
+          <li>Reporting & analysis (Excel, Power BI)</li>
+        </ul>
+        <p class="mono" style="margin-top:14px;">Available for opportunities aligned to public-sector digital transformation.</p>
+      </aside>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="card">
+      <div class="section-title">
+        <h3>About</h3>
+        <span class="hint">Background & professional focus</span>
+      </div>
+      <p class="muted">
+        I am a results-driven <strong>Webmaster</strong> in the Communications Subdirectorate at Nelson Mandela Bay Metropolitan
+        Municipality. My role sits at the intersection of technology, governance, and communication, where I support enterprise
+        web platforms, manage service provider transitions, and contribute to digital transformation initiatives.
+      </p>
+
+      <p class="muted">I have strong experience in:</p>
+      <ul class="clean">
+        <li>Municipal website and CMS administration</li>
+        <li>Website migration planning, cutover, and handover</li>
+        <li>Digital governance, ISOP development, and compliance</li>
+        <li>Social media governance and automation initiatives</li>
+      </ul>
+
+      <p class="muted" style="margin-top:12px;">
+        I am passionate about building resilient, secure, and sustainable digital systems in the public sector,
+        with a strong focus on accountability, continuity, and citizen experience.
+      </p>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="card">
+      <div class="section-title">
+        <h3>Projects</h3>
+        <span class="hint">Selected initiatives</span>
+      </div>
+
+      <div class="projects">
+        <article class="project">
+          <h4>NMBM Web Hosting Migration</h4>
+          <p>Planning, testing, cutover, and post-migration stabilization support.</p>
+          <ul>
+            <li>Supported planning, testing, final cutover, and post-migration handover of the municipal website.</li>
+            <li>Participated in technical validation sessions with external service providers.</li>
+            <li>Assisted with incident handling and communication during migration-related system limitations.</li>
+          </ul>
+        </article>
+
+        <article class="project">
+          <h4>Social Media Governance & Automation</h4>
+          <p>Governed social media operations, automation, and risk documentation.</p>
+          <ul>
+            <li>Contributed to the development of a municipal social media governance and automation framework.</li>
+            <li>Assisted with platform evaluations, compliance documentation, and risk assessments.</li>
+            <li>Supported social media audits and mitigation strategies related to platform integrity risks.</li>
+          </ul>
+        </article>
+
+        <article class="project">
+          <h4>Digital Project Governance (ISOPs)</h4>
+          <p>Standardized procedures for project requests, approvals, and compliance alignment.</p>
+          <ul>
+            <li>Authored and refined Standard Operating Procedures (ISOPs) for digital project requests and approvals.</li>
+            <li>Ensured alignment with municipal governance, budgeting, and communications protocols.</li>
+            <li>Supported directorates by clarifying processes and governance requirements for digital initiatives.</li>
+          </ul>
+        </article>
+
+        <article class="project">
+          <h4>Career Direction</h4>
+          <p>Growth pathway toward senior infrastructure / solutions architecture roles.</p>
+          <ul>
+            <li>Focus on secure web platforms and cloud-based municipal systems.</li>
+            <li>Strengthen enterprise digital governance and continuity planning.</li>
+            <li>Contribute to smart city enablement through resilient, citizen-focused services.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="card">
+      <div class="section-title">
+        <h3>Skills</h3>
+        <span class="hint">Technical • governance • tools</span>
+      </div>
+
+      <h4 style="margin: 10px 0 6px;">Technical Skills</h4>
+      <div class="tags">
+        <span class="tag">Website & CMS Admin (IIS / .NET)</span>
+        <span class="tag">Website Migration & Cutover</span>
+        <span class="tag">Incident & Risk Management</span>
+        <span class="tag">DNS / NSLookup / Ping</span>
+        <span class="tag">VPN Fundamentals</span>
+      </div>
+
+      <h4 style="margin: 16px 0 6px;">Governance & Management</h4>
+      <div class="tags">
+        <span class="tag">Digital Governance & ISOPs</span>
+        <span class="tag">Vendor & SLA Coordination</span>
+        <span class="tag">Risk Mitigation</span>
+        <span class="tag">Continuity Planning</span>
+      </div>
+
+      <h4 style="margin: 16px 0 6px;">Data & Tools</h4>
+      <div class="tags">
+        <span class="tag">Microsoft 365 (SharePoint, Teams, Outlook)</span>
+        <span class="tag">Power BI</span>
+        <span class="tag">Advanced Excel Reporting</span>
+        <span class="tag">Zendesk</span>
+        <span class="tag">HubSpot</span>
+        <span class="tag">Hootsuite</span>
+        <span class="tag">Zoho Social</span>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education" class="card">
+      <div class="section-title">
+        <h3>Education</h3>
+        <span class="hint">Qualifications</span>
+      </div>
+      <p class="muted" style="margin: 0;">
+        <strong>National Diploma in Information Technology</strong><br />
+        Tshwane University of Technology
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-grid">
+      <div>
+        <strong>Onke Njisane</strong><br />
+        <span class="muted">Webmaster | Digital Communications & IT Specialist</span>
+      </div>
+      <div style="text-align:right; display:flex; gap:10px; justify-content:flex-end; flex-wrap:wrap;">
+        <a class="btn btn-primary" href="Onke_Njisane_CV.pdf" download>⬇️ Download CV</a>
+        <a class="btn" href="mailto:onjisane@mandelametro.gov.za">Email</a>
+        <a class="btn" href="#home">Back to top</a>
+      </div>
+    </div>
+    <div class="wrap" style="padding-top:10px;">
+      <span class="muted">Portfolio prepared for employment, academic, and professional development purposes.</span>
+    </div>
+  </footer>
+</body>
+</html>
